@@ -12,12 +12,14 @@ from environment.inventory import Inventory
 from environment.supplier import Supplier
 from environment.donation_center import DonationCenter
 from environment.redistribution import Redistribution
+from evaluation.metrics import PerformanceMetrics
 
 class FoodRescueSimulation:
 
     def __init__(self):
 
         self.root = ROOT_DIR
+        self.metrics = PerformanceMetrics()
 
         # Load configuration
         with open(self.root / "config" / "simulation_config.json") as file:
@@ -101,14 +103,21 @@ class FoodRescueSimulation:
         # Remove batches that expired before today
         expired = self.inventory.expire_batches(self.current_day)
 
+        expired_quantity = sum(
+            batch["quantity_kg"] for batch in expired
+        )
+
+        self.metrics.record_expired(expired_quantity)
+
         print("Expired Food Batches:", len(expired))
+        print("Expired Food Quantity:", round(expired_quantity, 2), "kg")
 
         # Load today's supply and demand
         self.load_daily_data()
 
         # Perform food redistribution
         self.redistribute_food()
-        
+
     def redistribute_food(self):
 
         total_delivered = 0
@@ -164,7 +173,7 @@ class FoodRescueSimulation:
                             quantity,
                             self.current_day
                         )
-
+                        self.metrics.record_delivery(quantity)
                         total_delivered += quantity
                         vehicle_index += 1
 
@@ -182,7 +191,8 @@ class FoodRescueSimulation:
         day_demand = self.demand_data[
             self.demand_data["day"] == self.current_day
         ]
-
+        self.metrics.record_supply(day_supply["quantity_kg"].sum())
+        self.metrics.record_demand(day_demand["demand_kg"].sum())
         # Load supplier supply into inventory
         for _, row in day_supply.iterrows():
 
@@ -246,3 +256,12 @@ if __name__ == "__main__":
     print("\n" + "="*50)
     print("SEVEN-DAY SIMULATION COMPLETED")
     print("="*50)
+
+    print("\n" + "="*50)
+    print("FINAL PERFORMANCE REPORT")
+    print("="*50)
+
+    report = simulation.metrics.get_report()
+
+    for metric, value in report.items():
+        print(f"{metric}: {value}")
