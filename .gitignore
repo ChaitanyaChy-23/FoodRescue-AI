@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# VS Code
+.vscode/
+
+# Model files
+models/checkpoints/
+models/saved_agents/
+
+# Generated results
+results/
+
+# Environment secrets
+.env
+
+# System files
+.DS_Store
+Thumbs.db
