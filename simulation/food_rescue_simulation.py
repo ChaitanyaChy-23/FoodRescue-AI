@@ -11,7 +11,7 @@ from environment.vehicle import Vehicle
 from environment.inventory import Inventory
 from environment.supplier import Supplier
 from environment.donation_center import DonationCenter
-
+from environment.redistribution import Redistribution
 
 class FoodRescueSimulation:
 
@@ -64,6 +64,12 @@ class FoodRescueSimulation:
                 item["capacity_kg"]
             )
 
+        # Initialize redistribution engine
+        self.redistribution = Redistribution(
+            self.inventory,
+            self.vehicles,
+            self.centers
+        )
         print("FoodRescue AI Simulation Initialized!")
         print("Suppliers:", len(self.suppliers))
         print("Donation Centers:", len(self.centers))
@@ -80,7 +86,7 @@ class FoodRescueSimulation:
         )
 
         print("Total Transport Capacity:", total_capacity, "kg")
-
+        print("Redistribution Engine: Initialized")
     def load_daily_data(self):
 
         day_supply = self.supply_data[
@@ -142,3 +148,27 @@ class FoodRescueSimulation:
 if __name__ == "__main__":
     simulation = FoodRescueSimulation()
     simulation.load_daily_data()
+
+    print("\nFIRST FOOD DELIVERY:")
+
+    result = simulation.redistribution.deliver_food(
+        vehicle_id="V1",
+        supplier_id="S1",
+        center_id="D1",
+        food_category="fruits_vegetables",
+        quantity_kg=20,
+        current_day=1
+    )
+
+    print("Delivery Record:", result)
+
+    print("Remaining S1 Inventory:",
+          simulation.inventory.available_quantity(
+              "S1", "fruits_vegetables", 1
+          ), "kg")
+
+    print("D1 Received Food:",
+          simulation.centers["D1"].received_food)
+
+    print("V1 Remaining Capacity:",
+          simulation.vehicles["V1"].remaining_capacity(), "kg")
