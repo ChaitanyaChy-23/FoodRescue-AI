@@ -7,7 +7,7 @@ from pathlib import Path
 # Add project root to Python search path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
-
+from environment.vehicle import Vehicle
 from environment.inventory import Inventory
 from environment.supplier import Supplier
 from environment.donation_center import DonationCenter
@@ -55,13 +55,32 @@ class FoodRescueSimulation:
             )
 
         self.current_day = 1
+        # Initialize vehicles
+        self.vehicles = {}
+
+        for item in self.config["vehicles"]:
+            self.vehicles[item["id"]] = Vehicle(
+                item["id"],
+                item["capacity_kg"]
+            )
 
         print("FoodRescue AI Simulation Initialized!")
         print("Suppliers:", len(self.suppliers))
         print("Donation Centers:", len(self.centers))
         print("Simulation Days:", self.config["simulation"]["duration_days"])
+        print("Vehicles:", len(self.vehicles))
+        print("\nVEHICLE DETAILS:")
 
-   
+        for vehicle_id, vehicle in self.vehicles.items():
+            print(vehicle.get_details())
+
+        total_capacity = sum(
+            vehicle.capacity_kg
+            for vehicle in self.vehicles.values()
+        )
+
+        print("Total Transport Capacity:", total_capacity, "kg")
+
     def load_daily_data(self):
 
         day_supply = self.supply_data[
