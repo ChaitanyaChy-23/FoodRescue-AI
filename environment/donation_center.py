@@ -31,7 +31,9 @@ class DonationCenter:
         self.received_food[food_category] = (
             self.received_food.get(food_category, 0) + quantity_kg
         )
-
+    # Reset received food at the beginning of a new day
+    def reset_daily_received(self):
+        self.received_food = {}
     # Display center details
     def get_details(self):
 

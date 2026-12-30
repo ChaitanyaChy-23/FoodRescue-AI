@@ -87,6 +87,92 @@ class FoodRescueSimulation:
 
         print("Total Transport Capacity:", total_capacity, "kg")
         print("Redistribution Engine: Initialized")
+
+    def run_daily_simulation(self):
+
+        print(f"\n{'='*50}")
+        print(f"DAY {self.current_day} SIMULATION")
+        print(f"{'='*50}")
+
+        # Reset daily received food
+        for center in self.centers.values():
+            center.reset_daily_received()
+
+        # Remove batches that expired before today
+        expired = self.inventory.expire_batches(self.current_day)
+
+        print("Expired Food Batches:", len(expired))
+
+        # Load today's supply and demand
+        self.load_daily_data()
+
+        # Perform food redistribution
+        self.redistribute_food()
+        
+    def redistribute_food(self):
+
+        total_delivered = 0
+        vehicle_ids = list(self.vehicles.keys())
+        vehicle_index = 0
+
+        # Prioritize food with shorter shelf life
+        categories = sorted(
+            self.config["food_categories"],
+            key=lambda category:
+                self.config["food_categories"][category]["shelf_life_days"]
+        )
+
+        for category in categories:
+
+            for center_id, center in self.centers.items():
+
+                for supplier_id in self.suppliers:
+
+                    while True:
+
+                        remaining_demand = center.get_remaining_demand(category)
+
+                        available = self.inventory.available_quantity(
+                            supplier_id, category, self.current_day
+                        )
+
+                        if remaining_demand <= 0 or available <= 0:
+                            break
+
+                        vehicle_id = vehicle_ids[
+                            vehicle_index % len(vehicle_ids)
+                        ]
+
+                        capacity = self.vehicles[
+                            vehicle_id
+                        ].remaining_capacity()
+
+                        quantity = min(
+                            remaining_demand,
+                            available,
+                            capacity
+                        )
+
+                        if quantity <= 0:
+                            break
+
+                        self.redistribution.deliver_food(
+                            vehicle_id,
+                            supplier_id,
+                            center_id,
+                            category,
+                            quantity,
+                            self.current_day
+                        )
+
+                        total_delivered += quantity
+                        vehicle_index += 1
+
+        print("\nDAILY REDISTRIBUTION RESULTS")
+        print("Total Food Delivered:", round(total_delivered, 2), "kg")
+
+        return total_delivered
+
     def load_daily_data(self):
 
         day_supply = self.supply_data[
@@ -146,29 +232,17 @@ class FoodRescueSimulation:
               "kg")
 
 if __name__ == "__main__":
+
     simulation = FoodRescueSimulation()
-    simulation.load_daily_data()
 
-    print("\nFIRST FOOD DELIVERY:")
+    total_days = simulation.config["simulation"]["duration_days"]
 
-    result = simulation.redistribution.deliver_food(
-        vehicle_id="V1",
-        supplier_id="S1",
-        center_id="D1",
-        food_category="fruits_vegetables",
-        quantity_kg=20,
-        current_day=1
-    )
+    for day in range(1, total_days + 1):
 
-    print("Delivery Record:", result)
+        simulation.current_day = day
 
-    print("Remaining S1 Inventory:",
-          simulation.inventory.available_quantity(
-              "S1", "fruits_vegetables", 1
-          ), "kg")
+        simulation.run_daily_simulation()
 
-    print("D1 Received Food:",
-          simulation.centers["D1"].received_food)
-
-    print("V1 Remaining Capacity:",
-          simulation.vehicles["V1"].remaining_capacity(), "kg")
+    print("\n" + "="*50)
+    print("SEVEN-DAY SIMULATION COMPLETED")
+    print("="*50)

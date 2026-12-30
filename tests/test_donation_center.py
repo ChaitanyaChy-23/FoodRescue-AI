@@ -37,7 +37,14 @@ class TestDonationCenter(unittest.TestCase):
     def test_invalid_received_quantity(self):
         with self.assertRaises(ValueError):
             self.center.receive_food("bakery", 0)
+    def test_reset_daily_received(self):
+        center = DonationCenter("D1", "Food Center")
 
+        center.receive_food("bakery", 10)
+        center.reset_daily_received()
+
+        self.assertEqual(center.received_food, {})
+        self.assertEqual(center.get_remaining_demand("bakery"), 0)
 
 if __name__ == "__main__":
     unittest.main()
