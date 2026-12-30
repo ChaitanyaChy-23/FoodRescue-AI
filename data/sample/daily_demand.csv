@@ -1,0 +1,85 @@
+day,center_id,center_name,food_category,demand_kg
+1,D1,Community Food Center,fruits_vegetables,29
+1,D1,Community Food Center,bakery,13
+1,D1,Community Food Center,prepared_meals,19
+1,D2,Local Food Bank,fruits_vegetables,23
+1,D2,Local Food Bank,bakery,19
+1,D2,Local Food Bank,prepared_meals,16
+1,D3,Community Shelter,fruits_vegetables,26
+1,D3,Community Shelter,bakery,9
+1,D3,Community Shelter,prepared_meals,23
+1,D4,Public Distribution Center,fruits_vegetables,35
+1,D4,Public Distribution Center,bakery,18
+1,D4,Public Distribution Center,prepared_meals,10
+2,D1,Community Food Center,fruits_vegetables,30
+2,D1,Community Food Center,bakery,19
+2,D1,Community Food Center,prepared_meals,19
+2,D2,Local Food Bank,fruits_vegetables,17
+2,D2,Local Food Bank,bakery,26
+2,D2,Local Food Bank,prepared_meals,15
+2,D3,Community Shelter,fruits_vegetables,30
+2,D3,Community Shelter,bakery,11
+2,D3,Community Shelter,prepared_meals,32
+2,D4,Public Distribution Center,fruits_vegetables,43
+2,D4,Public Distribution Center,bakery,16
+2,D4,Public Distribution Center,prepared_meals,9
+3,D1,Community Food Center,fruits_vegetables,26
+3,D1,Community Food Center,bakery,14
+3,D1,Community Food Center,prepared_meals,16
+3,D2,Local Food Bank,fruits_vegetables,22
+3,D2,Local Food Bank,bakery,24
+3,D2,Local Food Bank,prepared_meals,12
+3,D3,Community Shelter,fruits_vegetables,21
+3,D3,Community Shelter,bakery,10
+3,D3,Community Shelter,prepared_meals,34
+3,D4,Public Distribution Center,fruits_vegetables,45
+3,D4,Public Distribution Center,bakery,29
+3,D4,Public Distribution Center,prepared_meals,11
+4,D1,Community Food Center,fruits_vegetables,26
+4,D1,Community Food Center,bakery,10
+4,D1,Community Food Center,prepared_meals,21
+4,D2,Local Food Bank,fruits_vegetables,18
+4,D2,Local Food Bank,bakery,23
+4,D2,Local Food Bank,prepared_meals,14
+4,D3,Community Shelter,fruits_vegetables,24
+4,D3,Community Shelter,bakery,12
+4,D3,Community Shelter,prepared_meals,31
+4,D4,Public Distribution Center,fruits_vegetables,34
+4,D4,Public Distribution Center,bakery,17
+4,D4,Public Distribution Center,prepared_meals,7
+5,D1,Community Food Center,fruits_vegetables,28
+5,D1,Community Food Center,bakery,15
+5,D1,Community Food Center,prepared_meals,25
+5,D2,Local Food Bank,fruits_vegetables,20
+5,D2,Local Food Bank,bakery,29
+5,D2,Local Food Bank,prepared_meals,14
+5,D3,Community Shelter,fruits_vegetables,21
+5,D3,Community Shelter,bakery,9
+5,D3,Community Shelter,prepared_meals,27
+5,D4,Public Distribution Center,fruits_vegetables,46
+5,D4,Public Distribution Center,bakery,18
+5,D4,Public Distribution Center,prepared_meals,11
+6,D1,Community Food Center,fruits_vegetables,26
+6,D1,Community Food Center,bakery,17
+6,D1,Community Food Center,prepared_meals,21
+6,D2,Local Food Bank,fruits_vegetables,20
+6,D2,Local Food Bank,bakery,25
+6,D2,Local Food Bank,prepared_meals,14
+6,D3,Community Shelter,fruits_vegetables,27
+6,D3,Community Shelter,bakery,9
+6,D3,Community Shelter,prepared_meals,24
+6,D4,Public Distribution Center,fruits_vegetables,28
+6,D4,Public Distribution Center,bakery,21
+6,D4,Public Distribution Center,prepared_meals,12
+7,D1,Community Food Center,fruits_vegetables,31
+7,D1,Community Food Center,bakery,15
+7,D1,Community Food Center,prepared_meals,21
+7,D2,Local Food Bank,fruits_vegetables,24
+7,D2,Local Food Bank,bakery,26
+7,D2,Local Food Bank,prepared_meals,14
+7,D3,Community Shelter,fruits_vegetables,29
+7,D3,Community Shelter,bakery,11
+7,D3,Community Shelter,prepared_meals,37
+7,D4,Public Distribution Center,fruits_vegetables,36
+7,D4,Public Distribution Center,bakery,16
+7,D4,Public Distribution Center,prepared_meals,8

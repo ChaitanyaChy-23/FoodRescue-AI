@@ -1,0 +1,50 @@
+
+{
+    "project_name": "FoodRescue AI",
+
+    "simulation": {
+        "duration_days": 7,
+        "episodes": 1000,
+        "random_seed": 42
+    },
+
+    "network": {
+        "num_suppliers": 5,
+        "num_donation_centers": 4,
+        "num_vehicles": 3,
+        "vehicle_capacity_kg": 50
+    },
+
+    "food_categories": {
+        "fruits_vegetables": {
+            "shelf_life_days": 3
+        },
+        "bakery": {
+            "shelf_life_days": 2
+        },
+        "prepared_meals": {
+            "shelf_life_days": 1
+        }
+    },
+
+    "suppliers": [
+        {"id": "S1", "name": "Supermarket A", "type": "supermarket", "location": [2, 3]},
+        {"id": "S2", "name": "Supermarket B", "type": "supermarket", "location": [8, 4]},
+        {"id": "S3", "name": "Supermarket C", "type": "supermarket", "location": [5, 9]},
+        {"id": "S4", "name": "Restaurant A", "type": "restaurant", "location": [12, 7]},
+        {"id": "S5", "name": "Restaurant B", "type": "restaurant", "location": [9, 13]}
+    ],
+
+    "donation_centers": [
+        {"id": "D1", "name": "Community Food Center", "location": [3, 8]},
+        {"id": "D2", "name": "Local Food Bank", "location": [7, 2]},
+        {"id": "D3", "name": "Community Shelter", "location": [11, 10]},
+        {"id": "D4", "name": "Public Distribution Center", "location": [5, 14]}
+    ],
+
+    "vehicles": [
+        {"id": "V1", "capacity_kg": 50},
+        {"id": "V2", "capacity_kg": 50},
+        {"id": "V3", "capacity_kg": 50}
+    ]
+}
